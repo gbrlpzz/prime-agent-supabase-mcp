@@ -80,6 +80,43 @@ class RepoStructureTest(unittest.TestCase):
                 self.assertNotIn(pat, text, f"{p.relative_to(REPO)} contains {pat!r}")
 
 
+class LoginHelpersTest(unittest.TestCase):
+    """Offline tests for the kernel-side OAuth login helpers (no network)."""
+
+    def test_login_exposed(self):
+        self.assertIn("login", supabase_mod.__all__)
+        self.assertTrue(callable(supabase_mod.login))
+
+    def test_parse_resource_metadata(self):
+        parse = supabase_mod._parse_resource_metadata
+        h = ('Bearer error="invalid_request", error_description="No access token was provided", '
+             'resource_metadata="https://mcp.supabase.com/.well-known/oauth-protected-resource/mcp"')
+        self.assertEqual(
+            parse(h),
+            "https://mcp.supabase.com/.well-known/oauth-protected-resource/mcp",
+        )
+        self.assertIsNone(parse(None))
+        self.assertIsNone(parse("Basic realm=x"))
+
+    def test_pkce_pair(self):
+        import base64
+        import hashlib
+
+        v, c = supabase_mod._pkce_pair()
+        self.assertEqual(len(v), 43)
+        self.assertEqual(len(c), 43)
+        expect = base64.urlsafe_b64encode(hashlib.sha256(v.encode()).digest()).rstrip(b"=").decode()
+        self.assertEqual(c, expect)
+        v2, c2 = supabase_mod._pkce_pair()
+        self.assertNotEqual(v, v2)
+
+    def test_b64url(self):
+        self.assertEqual(supabase_mod._b64url(b"\xfb\xff"), "-_8")
+
+    def test_patch_script_exists(self):
+        self.assertTrue((REPO / "scripts" / "apply-host-patch.py").exists())
+
+
 @unittest.skipUnless(HAS_RUNTIME, "Prime Agent runtime (rlm) not available")
 class RuntimeIntegrationTest(unittest.TestCase):
     """Auth/token behavior against a temp agent dir (no real credentials)."""
