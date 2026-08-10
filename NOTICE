@@ -1,0 +1,7 @@
+Supabase is a trademark of Supabase, Inc. This project is an independent,
+community integration and is not affiliated with, endorsed by, or sponsored by
+Supabase, Inc.
+
+"Supabase MCP" refers to Supabase's official Model Context Protocol server,
+hosted at https://mcp.supabase.com (Beta). This skill is a thin client for that
+server; all platform functionality is provided by Supabase.

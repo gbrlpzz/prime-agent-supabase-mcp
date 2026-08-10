@@ -1,0 +1,10 @@
+{
+  "name": "supabase",
+  "version": "0.1.0",
+  "description": "Official Supabase MCP integration for Prime Agent (mcp.supabase.com, OAuth): projects, database SQL, tables, migrations, auth, storage, edge functions, secrets, branches, docs.",
+  "main": "index.py",
+  "python_import": "supabase",
+  "callable": "SupabaseMcp",
+  "dependencies": [],
+  "license": "MIT"
+}
