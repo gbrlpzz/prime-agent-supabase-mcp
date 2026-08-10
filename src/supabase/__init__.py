@@ -27,7 +27,10 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from rlm.mcp_base import McpIntegration
+try:
+    from rlm.mcp_base import McpIntegration
+except ImportError:  # pragma: no cover - non-Prime-Agent environments (CI)
+    McpIntegration = object  # type: ignore[assignment]
 
 __all__ = ["SupabaseMcp", "supabase", "SUPABASE_MCP_URL", "auth_status", "refresh", "login"]
 

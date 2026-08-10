@@ -26,6 +26,13 @@ except Exception as exc:  # pragma: no cover - depends on local env
     HAS_RUNTIME = False
     _import_error = exc
 
+try:
+    import rlm  # noqa: F401
+
+    HAS_RLM = True
+except Exception:
+    HAS_RLM = False
+
 
 class RepoStructureTest(unittest.TestCase):
     """Checks that run anywhere (CI, no Prime Agent runtime)."""
@@ -117,7 +124,7 @@ class LoginHelpersTest(unittest.TestCase):
         self.assertTrue((REPO / "scripts" / "apply-host-patch.py").exists())
 
 
-@unittest.skipUnless(HAS_RUNTIME, "Prime Agent runtime (rlm) not available")
+@unittest.skipUnless(HAS_RLM, "Prime Agent runtime (rlm) not available")
 class RuntimeIntegrationTest(unittest.TestCase):
     """Auth/token behavior against a temp agent dir (no real credentials)."""
 
